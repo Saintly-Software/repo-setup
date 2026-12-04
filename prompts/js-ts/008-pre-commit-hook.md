@@ -8,6 +8,9 @@ Add a git pre-commit hook that lints and formats staged files.
 - Restrict each command with a `glob` to the file types its tool supports, so unsupported files are never passed to it.
 - The linter must fail the commit on the same problems the "quality check" workflow fails on. Do not make it stricter or looser than CI.
 - Keep the hook fast. Do not run typechecking, tests, builds or whole-project checks; those stay in CI.
+- If the repo has an `actionlint` command, add a hook command that runs actionlint on staged workflow files (`.github/workflows/*.{yml,yaml}`).
+- If the repo has a `yaml:lint` command, add a hook command that runs yamllint on staged `.yml` / `.yaml` files. Run it after the formatter so it checks the formatted files.
+- Both are check-only. Pass the staged files to the tool directly with the same config as the `package.json` command, which checks the whole project.
 - If the repo has other languages with their own formatter (e.g. `rustfmt` for Rust, `ruff format` for Python), add a command for each, also limited to staged files.
 
 Test it before committing: stage a badly formatted file and check that the commit contains the fixed version, then stage a file with a lint error and check that the commit is blocked. Delete the test files afterwards.
