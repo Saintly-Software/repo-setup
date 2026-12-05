@@ -8,3 +8,5 @@ Make sure the linter and formatter agree with each other (indentation, line leng
 Add the YAML files to the existing `fmt:check` / `fmt` commands. Add a `yaml:lint` command to `package.json` that runs the linter in "check" mode (does not do any write ops).
 
 Add `yaml:lint` to the "quality check" workflow.
+
+If the repo already has a pre-commit hook (`lefthook.yml`), update it as `prompts/js-ts/008-pre-commit-hook.md` describes: add a `yaml:lint` command, and add YAML to the formatter's glob.
